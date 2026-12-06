@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Veltrixa Offline Shorts Maker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e33;--line:#2b3954;--muted:#aab6ca;--accent:#88a5ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#172342,#080c17 65%);font:15px system-ui,Arial;color:#f6f8ff}
+main{max-width:680px;margin:auto;padding:20px 15px 42px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:23px;margin:0}.pill{font-size:11px;color:#8ce0b9;border:1px solid #32634f;border-radius:20px;padding:5px 9px}
+p{line-height:1.5}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.55}
+.card{background:rgba(21,30,51,.96);border:1px solid var(--line);border-radius:17px;padding:16px;margin:14px 0}
+h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:13px;color:#d0d9e9;margin:12px 0 6px}
+input,select,button{font:inherit}input[type=file],select{width:100%;padding:12px;border-radius:11px;border:1px solid #3a4a69;background:#0b1428;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#091127;font-weight:750;margin-top:14px}
+button:disabled{opacity:.45}.secondary{background:#263653;color:#fff}
+video{width:100%;max-height:260px;background:#000;border-radius:12px;margin-top:12px}
+#status{font-size:13px;white-space:pre-wrap;color:#c7d5f5;margin-top:12px;line-height:1.5}
+#results a{display:block;padding:12px;margin-top:9px;border:1px solid #40577e;border-radius:10px;color:#d5e0ff;text-decoration:none}
+.notice{background:#30291b;border-left:3px solid #e4b45e;padding:11px;border-radius:8px;color:#f1dcae;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#8290aa;font-size:11px;margin-top:22px}
+@media(max-width:400px){h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Veltrixa Offline Shorts Maker</h1><span class="pill">OFFLINE MODE</span></header>
+<p class="muted">Create vertical clips from videos saved on your phone. After the app is installed and its files are cached, basic editing works without internet.</p>
+
+<section class="card">
+<h2>1. Choose your video</h2>
+<label for="videoFile">Select a video from your phone</label>
+<input id="videoFile" type="file" accept="video/*">
+<video id="preview" controls playsinline hidden></video>
+<p class="hint">Use your own video or content you have permission to edit and publish.</p>
+</section>
+
+<section class="card">
+<h2>2. Shorts settings</h2>
+<div class="grid">
+<div><label for="duration">Clip length</label><select id="duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></div>
+<div><label for="number">Number of clips</label><select id="number"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></div>
+<div><label for="framing">Vertical framing</label><select id="framing"><option value="fill" selected>Fill screen (crop)</option><option value="fit">Fit full video</option></select></div>
+<div><label for="quality">Recording quality</label><select id="quality"><option value="4">Standard</option><option value="6" selected>High</option></select></div>
+</div>
+<button id="create" disabled>Create Shorts Offline</button>
+<div id="status" role="status">Choose a video to begin.</div>
+</section>
+
+<section class="card">
+<h2>3. Download your clips</h2>
+<div id="results"><p class="hint">Generated clips will appear here. Tap each link to save it.</p></div>
+</section>
+
+<div class="notice"><b>Offline and format notes:</b> This version records clips using your browser's built-in media tools. It normally exports WebM, not MP4, because offline MP4 encoding is not reliably supported by every Android browser. Processing runs in real time, so a 45-second clip takes about 45 seconds. Keep the screen awake while it works. It does not fetch or download YouTube videos.</div>
+<footer>Veltrixa • Offline-first mobile web app</footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
